@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo Canvas - Estrela</title>
+    <style>
+        canvas {
+            border: 1px solid black;
+            background: #ffc;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="quadro" width="600" height="300"></canvas>
+    <script>
+      let canvas = document.getElementById('quadro');
+      let ctx = canvas.getContext('2d');
+        function drawStar(ctx, cx, cy, spikes, outerRadius, innerRadius, strokeColor, fillColor) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.translate(cx, cy);
+            ctx.moveTo(0, -outerRadius);
+            for (let i = 0; i < spikes; i++) {
+                ctx.rotate(Math.PI / spikes);
+                ctx.lineTo(0, -innerRadius);
+                ctx.rotate(Math.PI / spikes);
+                ctx.lineTo(0, -outerRadius);
+            }
+            ctx.closePath();
+            ctx.strokeStyle = strokeColor;
+            ctx.fillStyle = fillColor;
+            ctx.lineWidth = 2;
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+        }
+      // Exemplo simples de uso:
+      drawStar(ctx, 120, 80, 5, 60, 25, '#000', '#ff0');
+      drawStar(ctx, 320, 160, 5, 45, 18, '#0066cc', '#66ccff');
+      drawStar(ctx, 520, 90, 5, 35, 14, '#a00', '#faa');
+    </script>
+</body>
+</html>

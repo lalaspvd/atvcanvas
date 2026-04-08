@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<style>
+    canvas{
+        border: 1px solid black;
+        background: #ffc;
+    }
+</style>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo canvas 2</title>
+</head>
+
+<body>
+    <h1>Ajuste Sombras</h1>
+    <canvas id="quadro" width="600" height="300" ></canvas>
+    
+    <div>
+        <button onclick="maisSombra()" > MAIS SOMBRA</button>
+        <button onclick="menosSombra()" > MENOS SOMBRA</button>
+    </div>
+    
+    <script>
+        let canvas = document.getElementById('quadro');
+        let ctx = canvas.getContext('2d'); 
+        
+        let nivelSombra = 15;
+
+        function desenhar() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#0f0';
+            ctx.shadowColor = '#000';
+
+            ctx.shadowOffsetX = 20;
+            ctx.shadowOffsetY = 20;
+
+            ctx.shadowBlur = nivelSombra;
+
+            ctx.fillRect(40,20,290,150);
+        }
+
+        function maisSombra() {
+            if (nivelSombra < 50) {
+                nivelSombra += 5;
+                desenhar();
+            }
+        }
+
+        function menosSombra() {
+            if (nivelSombra > 0) {
+                nivelSombra -= 5;
+                desenhar();
+            }
+        }
+
+        desenhar();
+    </script>
+</body>
+</html>

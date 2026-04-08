@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<style>
+    canvas{
+        border: 1px solid black;
+        background: rgb(236, 236, 180);
+    }
+</style>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo canvas 3</title>
+</head>
+<body>
+    <canvas id="quadro" width="600" height="300" ></canvas>
+    <script>
+        let canvas = document.getElementById('quadro');
+        let ctx = canvas.getContext('2d'); 
+
+        //quadrado 
+        ctx.beginPath();
+        ctx.strokeStyle = '#0f0';
+        ctx.fillStyle = '#F00';
+        ctx.lineWidth = 3;
+        ctx.moveTo(110, 20);
+        ctx.lineTo(210, 20);    
+        ctx.lineTo(210, 120);
+        ctx.lineTo(110, 120);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.fill();
+
+        //retângulo
+        ctx.beginPath();
+        ctx.strokeStyle = '#00f';
+        ctx.fillStyle = '#F00';
+        ctx.lineWidth = 3;
+        ctx.moveTo(370, 20);
+        ctx.lineTo(550, 20);
+        ctx.lineTo(550, 120);
+        ctx.lineTo(370, 120);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.fill();
+
+        //triangulo equilátero
+        ctx.beginPath();
+        ctx.strokeStyle = '#000';
+        ctx.fillStyle = '#F00';
+        ctx.lineWidth = 2;
+        ctx.moveTo(300, 20);
+        ctx.lineTo(350, 120);
+        ctx.lineTo(250, 120);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.fill();
+
+        // Traingulo retângulo
+        ctx.beginPath();
+        ctx.strokeStyle = '#f00';
+        ctx.fillStyle = '#F00';
+        ctx.lineWidth = 2;
+        ctx.moveTo(20, 20);
+        ctx.lineTo(80,120);
+        ctx.lineTo(20,120);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.fill();
+
+        //pentágono
+        ctx.beginPath();
+        ctx.strokeStyle = '#000';
+        ctx.fillStyle = '#00';
+        ctx.lineWidth = 2;
+        ctx.moveTo(250, 180);
+        ctx.lineTo(300, 220);
+        ctx.lineTo(280, 280);
+        ctx.lineTo(220, 280);
+        ctx.lineTo(200, 220);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.fill();
+
+        // Circulo
+        ctx.beginPath();
+        ctx.strokeStyle = '#00f';
+        ctx.arc(80,200,40,0,Math.PI*2, true);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.fill();
+
+    </script>
+</body>
+</html>
